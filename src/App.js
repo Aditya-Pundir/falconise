@@ -1172,8 +1172,8 @@ function Footer() {
         </div>
         <div className="footer__right">
           {/* CHANGED: gmail → branded email */}
-          <a href="mailto:hello@falconise.com" className="footer__link">
-            hello@falconise.com
+          <a href="mailto:aditya@falconise.com" className="footer__link">
+            aditya@falconise.com
           </a>
           <span className="footer__copy">
             © {new Date().getFullYear()} Falconise. All rights reserved.
