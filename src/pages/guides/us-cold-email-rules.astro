@@ -1,0 +1,94 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const ftc = 'https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business';
+const google = 'https://support.google.com/mail/answer/81126?hl=en';
+---
+<Guide
+  title="US Cold Email Rules for Agencies: CAN-SPAM and Gmail | Falconise"
+  description="Is cold B2B email legal in the US? Yes, if you follow the CAN-SPAM Act. What the law and Gmail require, who is responsible, and a checklist."
+  heading="US cold email rules for agencies"
+>
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>The short answer</h2>
+      <div class="row__body">
+        <p class="answer">Cold email to businesses is legal in the US if it follows the CAN-SPAM Act. Be honest about who you are, include a postal address, give people a way to opt out, and stop within 10 business days when they do.</p>
+        <p>There is no exception for business email. Each email that breaks the rules can cost up to $53,088, according to the <a href={ftc}>Federal Trade Commission</a> (FTC).</p>
+        <p>This is a summary, not legal advice. Some states have their own rules, so ask a lawyer if you’re unsure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What the law asks for</h2>
+      <div class="row__body">
+        <dl class="list">
+          <div><dt>Honest sender</dt><dd>The “From” name, address and domain must show who is really sending.</dd></div>
+          <div><dt>Honest subject</dt><dd>It must match what’s in the email. Don’t write “Re:” if there was no earlier email.</dd></div>
+          <div><dt>Clear purpose</dt><dd>You must make it clear that the email is promoting something. The law leaves you a lot of room in how you do that.</dd></div>
+          <div><dt>Postal address</dt><dd>A street address, a PO box registered with the US Postal Service, or a registered private mailbox.</dd></div>
+          <div><dt>Way to opt out</dt><dd>A reply or one web page visit must be enough. You can’t charge, or ask for more than an email address.</dd></div>
+          <div><dt>Prompt stop</dt><dd>Act on opt-outs within 10 business days. The opt-out must keep working for at least 30 days after you send.</dd></div>
+        </dl>
+        <p>Source: <a href={ftc}>the FTC’s CAN-SPAM guide for business</a>. The “Re:” example is ours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>If someone sends for you</h2>
+      <div class="row__body">
+        <p>Hiring a provider doesn’t move the responsibility off you. The FTC says both the company being promoted and the company sending the email can be held responsible.</p>
+        <p>So if you use an outbound provider, including us, ask to see a real email. Check that it has your address and a way to opt out. Then ask how opt-outs are recorded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What Gmail asks for</h2>
+      <div class="row__body">
+        <p>Gmail has its own rules. If you ignore them, your emails may be blocked or sent to spam even when they’re legal.</p>
+        <h3>Everyone who emails Gmail accounts</h3>
+        <ul>
+          <li>Set up SPF or DKIM for your domain</li>
+          <li>Keep your spam rate below 0.10%, and never let it reach 0.30%</li>
+        </ul>
+        <h3>Anyone sending more than 5,000 a day to Gmail</h3>
+        <ul>
+          <li>Set up SPF, DKIM and DMARC</li>
+          <li>Offer one-click unsubscribe in marketing emails</li>
+        </ul>
+        <p>Most agencies send far fewer than 5,000 a day. We’d set up all three anyway, because it’s a one-time job. These are the main points; <a href={google}>Google’s sender guidelines</a> have the full list.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Checklist before you send</h2>
+      <div class="row__body">
+        <ul>
+          <li>Your real name and company are in the email</li>
+          <li>The subject line matches the content</li>
+          <li>Your postal address is at the bottom</li>
+          <li>There’s one line on how to opt out</li>
+          <li>Someone checks for opt-outs every working day</li>
+          <li>People who opted out can’t end up back on the list</li>
+        </ul>
+        <p>You can see an address and opt-out line in our <a href="/#sample-lead">sample emails</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What about other countries?</h2>
+      <div class="row__body">
+        <p>These rules cover the US. Other countries have their own, and some are stricter. We only contact leads in the US.</p>
+      </div>
+    </div>
+  </section>
+</Guide>

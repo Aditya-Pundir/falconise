@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import BookCall from '../components/BookCall.astro';
+import { site } from '../data/site';
+const mail = `mailto:${site.email}?subject=Free%20outbound%20email%20audit`;
+---
+<Base
+  title="Free Outbound Email Audit for Software Agencies | Falconise"
+  description="Send Falconise the outbound emails your software agency uses now. We review them for free before the first call and tell you what we would change."
+>
+  <div class="wrap hero">
+    <h1>Free audit of your outbound email</h1>
+    <p class="lead">Send us the outbound emails your agency uses now. We’ll review them before the first call and tell you what we would change. It costs nothing.</p>
+    <div class="actions">
+      <BookCall />
+      <a href={mail}>Email us your messages</a>
+    </div>
+  </div>
+
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="row__body">
+        <ol class="steps">
+          <li><h3>Book a call</h3><p>Pick a time for a 20-minute call.</p></li>
+          <li><h3>Send us what you use now</h3><p>Email it to <a href={mail}>{site.email}</a> before the call.</p></li>
+          <li><h3>We review it</h3><p>We go through the points below and note what we would change.</p></li>
+          <li><h3>We talk it through</h3><p>You’ll have our notes before we speak, so the call can be about your questions.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What to send</h2>
+      <div class="row__body">
+        <ul>
+          <li>Your first email and any follow-ups</li>
+          <li>A sentence on who you send them to</li>
+          <li>Roughly how many you’ve sent and how many replies you got, if you know</li>
+        </ul>
+        <p>Please remove the names and email addresses of the people you wrote to. We don’t need them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What we check</h2>
+      <div class="row__body">
+        <dl class="list">
+          <div><dt>The audience</dt><dd>Are these companies likely to buy what you sell? Is this the right person there?</dd></div>
+          <div><dt>The message</dt><dd>Does it say something true about the reader, or could it go to anyone? Is there one clear question?</dd></div>
+          <div><dt>The follow-ups</dt><dd>Does each one add something, or just ask again?</dd></div>
+          <div><dt>The basics</dt><dd>Does it include a postal address and a way to opt out, as US law requires? Is your domain set up to send email properly?</dd></div>
+        </dl>
+        <p>You can also run these checks yourself with our <a href="/guides/outbound-email-audit/">audit guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Is there a catch?</h2>
+      <div class="row__body">
+        <p>We hope some of the agencies we help will hire us. You don’t have to. The notes are yours to use either way.</p>
+        <p>If you don’t send outbound email yet, there’s nothing to audit. <a href="/how-it-works/">See how we’d start from scratch</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap closing__inner">
+      <h2>Send us your outbound email</h2>
+      <p>Book a call, then email your messages to <a href={mail}>{site.email}</a>.</p>
+      <BookCall />
+    </div>
+  </section>
+</Base>

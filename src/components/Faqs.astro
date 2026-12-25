@@ -1,0 +1,18 @@
+---
+import type { Faq } from '../data/faqs';
+import Todo from './Todo.astro';
+interface Props { items: Faq[] }
+const { items } = Astro.props;
+---
+<div class="faqs">
+  {items.map((f) => (
+    <div class="faq">
+      <h3>{f.q}</h3>
+      <p>
+        {f.a}
+        {f.todo && <Todo>{f.todo}</Todo>}
+        {f.link && <Fragment>{" "}<a href={f.link.href}>{f.link.label}</a></Fragment>}
+      </p>
+    </div>
+  ))}
+</div>

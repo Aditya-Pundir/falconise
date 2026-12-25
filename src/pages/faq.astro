@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Faqs from '../components/Faqs.astro';
+import Closing from '../components/Closing.astro';
+import { faqGroups } from '../data/faqs';
+import { site } from '../data/site';
+---
+<Base
+  title="Managed AI SDR FAQ | Falconise"
+  description="Answers about the Falconise managed AI SDR: price, contract, channels, who approves emails, what happens when a lead replies, and who it suits."
+>
+  <div class="wrap hero">
+    <h1>Questions about our managed AI SDR</h1>
+    <p class="lead">If yours isn’t here, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </div>
+  {faqGroups.map((g, i) => (
+    <section class="row" style={i === 0 ? 'border-top: 1px solid var(--rule)' : undefined}>
+      <div class="wrap">
+        <h2>{g.title}</h2>
+        <div class="row__body"><Faqs items={g.items} /></div>
+      </div>
+    </section>
+  ))}
+  <Closing />
+</Base>

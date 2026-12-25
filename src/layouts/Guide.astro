@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+import Closing from '../components/Closing.astro';
+import { guides } from '../data/site';
+interface Props { title: string; description: string; heading: string }
+const { title, description, heading } = Astro.props;
+const guide = guides.find((g) => g.href === Astro.url.pathname)!;
+const date = new Date(guide.checked).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={title} description={description}>
+  <div class="wrap hero">
+    <h1>{heading}</h1>
+    <p class="meta">Published by Falconise. Sources last checked <time datetime={guide.checked}>{date}</time>.</p>
+  </div>
+  <slot />
+  <section class="row">
+    <div class="wrap">
+      <h2>More guides</h2>
+      <div class="row__body">
+        <ul>{guides.filter((g) => g !== guide).map((g) => <li><a href={g.href}>{g.title}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <Closing />
+</Base>

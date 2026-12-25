@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="About Falconise and Its Founder, Aditya"
+  description="Falconise is a founder-led managed AI SDR service for US software agencies. It was founded by Aditya, a web developer, and is based in India."
+>
+  <div class="wrap hero">
+    <h1>About Falconise</h1>
+    <p class="lead">Falconise is a managed AI SDR service for software development agencies in the US. It is founder-led and based in India.</p>
+  </div>
+
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>Aditya, founder</h2>
+      <div class="row__body">
+        {site.founderPhoto && <img src={site.founderPhoto.src} width={site.founderPhoto.width} height={site.founderPhoto.height} alt="Aditya, founder of Falconise" />}
+        <p>Aditya founded Falconise and runs it. Aditya has years of experience in web development, which is the kind of work software agencies sell.</p>
+        <p>That helps when we research a lead. Knowing how websites and software get built makes it easier to spot a company that needs that work done.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Why software agencies</h2>
+      <div class="row__body">
+        <p>We chose one kind of client so we can get to know what they sell and who buys it. The questions we ask, the leads we look for and the emails we write are all about development work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <div class="row__body">
+        <ul>
+          <li>A person approves every email before it is sent.</li>
+          <li>We don’t promise a number of meetings.</li>
+          <li>If we don’t think outbound will suit you, we tell you on the first call.</li>
+          <li>We only contact leads in the US, and only by email.</li>
+        </ul>
+        <p><a href="/how-it-works/">See how it works</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="row__body">
+        <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>

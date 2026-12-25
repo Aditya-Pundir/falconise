@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import { guides } from '../../data/site';
+---
+<Base
+  title="Outbound Guides for Software Agencies | Falconise"
+  description="Short, sourced guides for software agencies on outbound email: what an AI SDR costs, how to audit your emails, and the US rules for cold email."
+>
+  <div class="wrap hero">
+    <h1>Outbound guides for software agencies</h1>
+    <p class="lead">Short guides with sources. Each one shows the date we last checked it.</p>
+  </div>
+  <div class="wrap" style="padding-bottom: var(--gap-section)">
+    <div class="cards">
+      {guides.map((g) => <a href={g.href}><h2>{g.title}</h2><p>{g.summary}</p></a>)}
+    </div>
+  </div>
+  <Closing />
+</Base>

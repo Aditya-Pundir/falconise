@@ -1,0 +1,103 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const google = 'https://support.google.com/mail/answer/81126?hl=en';
+---
+<Guide
+  title="How to Audit Your Outbound Email: 6 Checks for Agencies | Falconise"
+  description="Six checks for a software agency’s outbound email, in order: audience, delivery, message, follow-ups, legal basics and numbers, with examples."
+  heading="How to audit your outbound email"
+>
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>The short answer</h2>
+      <div class="row__body">
+        <p class="answer">Check who you’re emailing first, then whether the emails arrive, then what they say. Most people start by rewriting the email. That won’t help if it goes to the wrong companies or lands in spam.</p>
+        <p>You need your last 20 sent emails and about an hour. Or <a href="/free-audit/">send them to us</a> and we’ll do it for free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>1. Are these the right companies?</h2>
+      <div class="row__body">
+        <p>Pick 20 people you emailed, at random. For each one, ask:</p>
+        <ul>
+          <li>If they replied today, would I want the call?</li>
+          <li>Can I name one reason they might need development work now?</li>
+          <li>Would this person be involved in hiring an agency?</li>
+        </ul>
+        <p>If you answer no for more than five of the 20, stop here and fix the list. That cutoff is our rule of thumb, but the point holds: a better email can’t rescue a bad list.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>2. Do the emails arrive?</h2>
+      <div class="row__body">
+        <p>Send one of your emails to a Gmail account. Open it, click the three dots and choose “Show original”. Look for SPF, DKIM and DMARC. Each should say “PASS”. They prove the email really came from your domain.</p>
+        <p>Google asks every sender to keep their spam rate <a href={google}>below 0.10% and never let it reach 0.30%</a>. At 0.30%, that’s three spam reports for every 1,000 emails. You can see your rate in Google’s free Postmaster Tools if you send enough to Gmail.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>3. Could the email go to anyone?</h2>
+      <div class="row__body">
+        <p>Cover the company name. If the email still makes sense for any other company, it isn’t about the reader. Here are two made-up examples.</p>
+        <div class="example"><strong>Could go to anyone</strong>We’re a leading software development company with over 10 years of experience in web, mobile and cloud. Do you have 15 minutes this week to explore how we can help?</div>
+        <div class="example"><strong>Could only go to one company</strong>Your job ad for an operations coordinator mentions re-entering orders from email. We build order tools for logistics companies. Is that something you want to fix this year?</div>
+        <p>The second one shows why you’re writing, says what you do in one line and asks a question that’s easy to answer. Check that yours does all three.</p>
+        <p>Read it on your phone too. If you have to scroll to find the question, cut something.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>4. Does each follow-up add something?</h2>
+      <div class="row__body">
+        <p>“Just checking in” gives the reader no new reason to reply. A useful follow-up adds a smaller first step, a relevant example or a question about who else to ask.</p>
+        <p>Also check that follow-ups stop as soon as someone replies. Few things look worse than an automatic nudge after a real answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>5. Does it follow the rules?</h2>
+      <div class="row__body">
+        <p>For US recipients, every sales email needs a real postal address, a clear way to opt out and an honest subject line. Business email isn’t exempt. See <a href="/guides/us-cold-email-rules/">the US rules in plain words</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>6. Have you sent enough to judge?</h2>
+      <div class="row__body">
+        <p>Small numbers mislead. One reply from 50 emails is a 2% reply rate, but the true rate could be anywhere from about 0.1% to 11%. Two replies would look twice as good and mean almost nothing.</p>
+        <p>With 10 replies from 500 emails, the range narrows to about 1% to 3.6%. So change one thing at a time, and don’t rewrite everything after a quiet week.</p>
+        <p>Count four things: sent, bounced, replied and interested. Leave out opens. Some email apps load images automatically, which counts as an open even if nobody read the email.</p>
+        <p class="meta">The ranges are 95% confidence intervals (Clopper-Pearson).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What to fix first</h2>
+      <div class="row__body">
+        <ol>
+          <li>Anything in check 5, because it’s the law.</li>
+          <li>The list, if check 1 failed.</li>
+          <li>Your domain setup, if check 2 failed.</li>
+          <li>The first email, then the follow-ups.</li>
+        </ol>
+        <p>Source for the Gmail limits: <a href={google}>Google’s email sender guidelines</a>.</p>
+      </div>
+    </div>
+  </section>
+</Guide>

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import BookCall from '../components/BookCall.astro';
+import Todo from '../components/Todo.astro';
+import Closing from '../components/Closing.astro';
+import { site, pilotIncludes } from '../data/site';
+---
+<Base
+  title="Managed AI SDR Pricing | Falconise"
+  description="The Falconise pilot costs $1,500 a month, billed monthly in advance, with no long contract. See what is included and what is not."
+>
+  <div class="wrap hero">
+    <h1>Managed AI SDR pricing</h1>
+    <p class="lead">There is one plan: a pilot at $1,500 a month. It’s billed monthly in advance and there’s no long contract.</p>
+  </div>
+
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>The pilot</h2>
+      <div class="row__body">
+        <p class="price">$1,500 <small>a month</small></p>
+        <h3>What’s included</h3>
+        <ul>{pilotIncludes.map((i) => <li>{i}</li>)}</ul>
+        <h3>Volume limits</h3>
+        <p>{site.volumeLimits ?? <Todo>leads and emails included each month</Todo>}</p>
+        <div class="actions"><BookCall /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What’s free</h2>
+      <div class="row__body">
+        <p>Before the first call, we’ll audit the outbound email you send now. The audit and the call are both free. <a href="/free-audit/">See what we check</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>How payment works</h2>
+      <div class="row__body">
+        <p>You pay for each month before it starts. The pilot runs month to month, so you aren’t signing up for a year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What isn’t included</h2>
+      <div class="row__body">
+        <ul>
+          <li><strong>A guaranteed number of meetings.</strong> We control the research and the emails. We don’t control who replies.</li>
+          <li><strong>A second target customer profile.</strong> The pilot covers one, so the work stays focused.</li>
+          <li><strong>Sales calls.</strong> You run those.</li>
+          <li><strong>Leads outside the US.</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Is it worth it for you?</h2>
+      <div class="row__body">
+        <p>Work out what one new client is usually worth to your agency, then compare that with $1,500 a month. If one good project wouldn’t cover several months of the pilot, outbound may not be the right place to spend the money.</p>
+        <p><a href="/guides/ai-sdr-cost/">See what other providers charge</a></p>
+        <p><a href="/compare/">Compare this with hiring, an agency or software</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>

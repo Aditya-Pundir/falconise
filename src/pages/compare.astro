@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+const cols = ['Hire an SDR', 'Outbound agency', 'AI SDR software', 'Falconise'];
+const rows: [string, string[]][] = [
+  ['Who does the work', ['Your employee', 'The agency’s team', 'The software, set up by your team', 'AI and a person, run by us']],
+  ['Who manages it', ['You', 'The agency', 'You', 'Falconise']],
+  ['Who checks messages', ['You decide', 'Depends on the agency', 'You, if you choose to', 'A person approves every one']],
+  ['What you pay', ['Salary, benefits and tools', 'Usually a monthly fee, a fee per meeting or both', 'A subscription, plus your team’s time', '$1,500 a month for the pilot']],
+  ['Commitment', ['A permanent hire', 'Depends on the contract', 'Monthly or yearly plans', 'Month to month']],
+  ['Channels', ['Any you choose', 'Depends on the agency', 'Depends on the product', 'Email only']],
+  ['Main strength', ['Learns your business in depth', 'Has people and a process in place', 'You control everything', 'Little for you to manage']],
+  ['Main drawback', ['Takes time to hire, train and manage', 'Quality varies, and you may not see how it’s done', 'Someone on your team has to run it well', 'One channel, and US leads only']],
+];
+---
+<Base
+  title="Managed AI SDR vs SDR Hire, Agency or Software | Falconise"
+  description="Compare four ways to run outbound for a software agency: hire an SDR, use an outbound agency, buy AI SDR software, or use a managed AI SDR."
+>
+  <div class="wrap hero">
+    <h1>Managed AI SDR vs a hire, an agency or software</h1>
+    <p class="lead">There are four common ways to run outbound for a software agency. We sell one of them, so keep that in mind. We’ve tried to be fair about when the others are better.</p>
+  </div>
+
+  <section class="row row--full" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2 id="table-title">Side by side</h2>
+      <p class="scroll-hint">Scroll the table sideways to see all four options.</p>
+      <div class="scroll" role="region" aria-labelledby="table-title" tabindex="0">
+        <table>
+          <thead>
+            <tr><td></td>{cols.map((c, i) => <th scope="col" class:list={{ us: i === 3 }}>{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map(([name, cells]) => (
+              <tr><th scope="row">{name}</th>{cells.map((c, i) => <td class:list={{ us: i === 3 }}>{c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>The first three columns describe what is typical. Individual hires, agencies and products differ. For real prices, see <a href="/guides/ai-sdr-cost/">what an AI SDR costs</a>.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Which one should you choose?</h2>
+      <div class="row__body">
+        <h3>Hire an SDR</h3>
+        <p>Choose this if outbound already works for you, you have enough of it to fill a full-time job, and someone can train and manage that person.</p>
+        <h3>Use an outbound agency</h3>
+        <p>Choose this if you want people to run several channels for you, and you have the budget for it. Ask who writes the messages and whether you can see them.</p>
+        <h3>Buy AI SDR software</h3>
+        <p>Choose this if someone on your team has time to set it up, check its output every week and fix problems. It gives you the most control.</p>
+        <h3>Use Falconise</h3>
+        <p>Choose this if you run a US software agency, want to try outbound email, and don’t have anyone to run it. You also need to know which clients you want.</p>
+        <h3>None of these yet</h3>
+        <p>Wait if you can’t say in one sentence what you sell and who buys it. Work that out first. Outbound won’t fix it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Questions to ask any provider</h2>
+      <div class="row__body">
+        <ul>
+          <li>Does a person read messages before they’re sent?</li>
+          <li>How do you decide that a company is a good lead?</li>
+          <li>Can I see the notes on each lead?</li>
+          <li>How long am I committed for?</li>
+          <li>What happens when someone asks not to be contacted?</li>
+          <li>Do you guarantee meetings? If so, what counts as one?</li>
+        </ul>
+        <p>Our answers are in the <a href="/faq/">FAQ</a> and on <a href="/how-it-works/">how it works</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>

@@ -1,0 +1,125 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Todo from '../../components/Todo.astro';
+import { site } from '../../data/site';
+const url = {
+  aisdr: 'https://aisdr.com/pricing/',
+  reply: 'https://reply.io/pricing/',
+  x11: 'https://www.11x.ai/products/alice/pricing',
+  artisan: 'https://www.artisan.co/pricing',
+  cience: 'https://www.cience.com/pricing/',
+  ebq: 'https://ebq.com/ebq-pricing/',
+  salesroads: 'https://salesroads.com/pricing/',
+  bls: 'https://www.bls.gov/news.release/ecec.nr0.htm',
+};
+const ai = [
+  ['AiSDR, pay as you go', url.aisdr, '$1.50 per person prospected', 'Charged daily', 'Your team'],
+  ['Reply.io, Jason AI SDR', url.reply, 'From $500 a month', '1,000 active contacts', 'Your team'],
+  ['11x, Outbound Growth plan', url.x11, 'From $36,000 a year', '2,000 new prospects a month, billed yearly', 'Your team, with onboarding and support'],
+  ['Artisan', url.artisan, 'No price published', 'You talk to sales', 'Ask them'],
+  ['AiSDR, fully managed', url.aisdr, '$2,500 a month', 'Listed as an extra on top of a plan', 'AiSDR'],
+];
+const people = [
+  ['CIENCE', url.cience, '$4,249 a month', 'One offshore SDR at $1,750, plus a $2,000 campaign team and a $499 platform fee'],
+  ['CIENCE', url.cience, '$5,999 a month', 'The same, with an SDR in the US or Europe at $3,500'],
+  ['EBQ', url.ebq, '$5,000 a month', 'One half-time employee, with a yearly commitment'],
+  ['SalesRoads', url.salesroads, '$11,950 every four weeks', 'One dedicated SDR with a support team'],
+];
+---
+<Guide
+  title="What Does an AI SDR Cost? Published Prices, December 2026 | Falconise"
+  description="AI SDR prices read from each vendor’s own page in December 2026, with cost per lead, outsourced SDR prices and the full cost of hiring in-house."
+  heading="What an AI SDR costs"
+>
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>The short answer</h2>
+      <div class="row__body">
+        <p class="answer">AI SDR software costs from about $500 a month to $36,000 a year at published prices, or $1.50 per person if you pay as you go. A service that runs it for you costs $1,500 a month from us, or $2,500 a month plus a plan from AiSDR. One outsourced human SDR costs about $4,200 to $12,000 a month.</p>
+        <p>We sell one of these, so check the numbers yourself. We read every price below on the company’s own page and left out seasonal discounts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row row--full">
+    <div class="wrap">
+      <h2 id="ai-prices">AI SDR prices</h2>
+      <p class="scroll-hint">Scroll the table sideways to see every column.</p>
+      <div class="scroll" role="region" aria-labelledby="ai-prices" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Product</th><th scope="col">Published price</th><th scope="col">What that covers</th><th scope="col">Who runs it</th></tr></thead>
+          <tbody>
+            {ai.map(([n, u, p, c, w]) => <tr><th scope="row"><a href={u}>{n}</a></th><td>{p}</td><td>{c}</td><td>{w}</td></tr>)}
+            <tr class="us"><th scope="row"><a href="/pricing/">Falconise pilot</a></th><td>$1,500 a month</td><td>{site.volumeLimits ?? <Todo>pilot volume limits</Todo>}</td><td>Falconise</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Cost per lead tells you more</h2>
+      <div class="row__body">
+        <p>Monthly prices are hard to compare because each plan covers a different number of people. Divide the price by the number of new people you can contact:</p>
+        <ul>
+          <li><strong>11x:</strong> $36,000 a year is $3,000 a month. For 2,000 prospects, that’s $1.50 each.</li>
+          <li><strong>AiSDR:</strong> $1.50 each, with no monthly minimum listed.</li>
+          <li><strong>Reply.io:</strong> $500 for 1,000 active contacts is $0.50 each.</li>
+        </ul>
+        <p>So two products with very different price tags can cost the same per person. The difference is that 11x is a yearly plan, and you only reach $1.50 if you use the full 2,000 every month.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row row--full">
+    <div class="wrap">
+      <h2 id="people-prices">Outsourced human SDR prices</h2>
+      <p class="scroll-hint">Scroll the table sideways to see every column.</p>
+      <div class="scroll" role="region" aria-labelledby="people-prices" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Company</th><th scope="col">Price for one SDR</th><th scope="col">What that covers</th></tr></thead>
+          <tbody>{people.map(([n, u, p, c]) => <tr><th scope="row"><a href={u}>{n}</a></th><td>{p}</td><td>{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>CIENCE’s totals are our sums of its listed fees. It also charges a bonus when an SDR hits target.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Hiring your own SDR</h2>
+      <div class="row__body">
+        <p>The salary is only part of the cost. In September 2026, benefits made up 30% of what private US employers spent on an employee, according to the <a href={url.bls}>Bureau of Labor Statistics</a>.</p>
+        <p>To estimate the full cost, divide the salary by 0.7. A $60,000 salary comes to about $86,000 a year, or $7,100 a month. That’s before tools, recruiting and the time someone spends managing them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>What the price leaves out</h2>
+      <div class="row__body">
+        <p>With software, the biggest hidden cost is your team’s time. Someone has to choose the companies, read the drafts, watch for mistakes and answer replies.</p>
+        <p>Before you compare prices, ask each vendor:</p>
+        <ul>
+          <li>How many new people can we contact each month at this price?</li>
+          <li>Are contact data, email accounts and setup included?</li>
+          <li>How long is the contract?</li>
+          <li>Who reads each message before it goes out?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Which is cheapest for a software agency?</h2>
+      <div class="row__body">
+        <p>If someone on your team has a few hours a week to run it, software is the cheapest option, and it’s cheaper than us.</p>
+        <p>If nobody has the time, a managed service costs less than an outsourced or in-house SDR. You give up the attention of a full-time person who gets to know your business.</p>
+        <p><a href="/compare/">Compare all four options</a></p>
+      </div>
+    </div>
+  </section>
+</Guide>

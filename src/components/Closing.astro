@@ -1,0 +1,11 @@
+---
+import BookCall from './BookCall.astro';
+const { title = 'See if outbound makes sense for your agency' } = Astro.props;
+---
+<section class="closing">
+  <div class="wrap closing__inner">
+    <h2>{title}</h2>
+    <p>Tell us who you sell to. The call takes 20 minutes, and we’ll <a href="/free-audit/">audit your current outbound email</a> for free before it. If we’re not a good fit, we’ll say so.</p>
+    <BookCall />
+  </div>
+</section>

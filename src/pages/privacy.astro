@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="Privacy Policy | Falconise"
+  description="What data Falconise collects from website visitors, clients and the people we email, why we use it, and how to have your data corrected or deleted."
+>
+  <div class="wrap hero">
+    <h1>Privacy policy</h1>
+    <p class="lead">What data we hold, why we hold it and how to have it removed. Last updated 26 December 2026.</p>
+  </div>
+
+  <section class="row" style="border-top: 1px solid var(--rule)">
+    <div class="wrap">
+      <h2>If we emailed you</h2>
+      <div class="row__body">
+        <p>We contact people at companies that may need the services our clients sell. To do that we hold business contact details, such as your name, job title, work email address and company, along with notes on why your company may be a fit.</p>
+        <p>To stop our emails, reply “stop” or write to <a href={`mailto:${site.email}`}>{site.email}</a>. You can also ask us what we hold about you, or ask us to delete it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>If you visit this website</h2>
+      <div class="row__body">
+        <p>We use Cloudflare Web Analytics to count visits and see which pages people read. It doesn’t use cookies.</p>
+        <p>The site is hosted by Netlify, which processes technical data such as your IP address in order to deliver pages to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>If you book a call or email us</h2>
+      <div class="row__body">
+        <p>Bookings are handled by Cal.com. We receive the details you enter, such as your name, email address and any notes. We use them to prepare for the call and reply to you.</p>
+        <p>If you email us, we keep the message so we can answer it.</p>
+        <p>If you send us emails for a free audit, we use them to do the audit and to prepare for our call. Please remove the names and addresses of the people you sent them to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>If you are a client</h2>
+      <div class="row__body">
+        <p>We hold your contact and billing details, and what you tell us about your services and target customers. We use this to run the service.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Tools that handle data</h2>
+      <div class="row__body">
+        <p>For this website: Netlify, Cloudflare and Cal.com.</p>
+        <p>For client and lead data: {site.dataTools ?? <Todo>list the tools used for research, AI, email sending, storage and billing</Todo>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>How long we keep data</h2>
+      <div class="row__body">
+        <p>{site.retention ?? <Todo>retention period for lead, client and booking data</Todo>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Your choices</h2>
+      <div class="row__body">
+        <p>You can ask us for a copy of the data we hold about you, or ask us to correct or delete it. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Who we are</h2>
+      <div class="row__body">
+        <p>Falconise is a sole proprietorship based in India. This means data about people in the US is handled in India.</p>
+        <p>Legal name: {site.legalName ?? <Todo>legal name</Todo>}<br />Address: {site.postalAddress ?? <Todo>postal address</Todo>}</p>
+        <p>If this policy changes, we’ll update this page and the date at the top.</p>
+      </div>
+    </div>
+  </section>
+</Base>

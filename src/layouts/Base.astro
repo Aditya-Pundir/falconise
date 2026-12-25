@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import BookCall from '../components/BookCall.astro';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = `${site.url}/og.png`;
+const here = Astro.url.pathname;
+// "page" on the page itself, "true" on its parent section (e.g. a guide under Guides)
+const current = (href: string) => (here === href ? 'page' : here.startsWith(href) ? 'true' : undefined);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  ...(site.legalName && { legalName: site.legalName }),
+  url: `${site.url}/`,
+  logo: `${site.url}/logo.png`,
+  email: site.email,
+  description: 'Managed AI SDR for software development agencies in the US.',
+  founder: { '@type': 'Person', name: 'Aditya', jobTitle: 'Founder' },
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+  ...(site.socials.length && { sameAs: site.socials.map((s) => s.url) }),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@font-face{font-family:"Instrument Sans";src:url(${fontUrl}) format("woff2");font-weight:400 700;font-display:swap}`}></style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f8faf9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Falconise. Managed AI SDR for software development agencies." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+    {site.analyticsToken ? (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
+    ) : (
+      <Fragment set:html="<!-- TODO: Cloudflare Web Analytics token -->" />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top__inner">
+        <a class="brand" href="/" aria-label="Falconise home"><Logo /><span>Falconise</span></a>
+        <nav class="top__links" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        </nav>
+        <BookCall small />
+        <button class="menu-btn" type="button" popovertarget="menu"><span class="menu-btn__bars" aria-hidden="true"></span>Menu</button>
+      </div>
+    </header>
+    <nav class="menu" id="menu" popover aria-label="Mobile">
+      {[...nav, { label: 'Free audit', href: '/free-audit/' }].map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+    </nav>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <p><strong>Falconise</strong><br />Managed AI SDR for software development agencies in the US. Based in India.</p>
+        <nav aria-label="Footer">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href="/free-audit/">Free audit</a>
+          <a href="/privacy/">Privacy</a>
+          {site.socials.map((s) => <a href={s.url}>{s.label}</a>)}
+        </nav>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a><br />© {new Date().getFullYear()} Falconise</p>
+      </div>
+    </footer>
+  </body>
+</html>
