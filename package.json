@@ -5,10 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "node scripts/check.mjs",
-    "check:launch": "node scripts/check.mjs --launch"
+    "build": "node scripts/check-config.mjs && astro build --mode preview && node scripts/check.mjs",
+    "build:production": "node scripts/check-config.mjs && astro build && node scripts/check.mjs --launch",
+    "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",

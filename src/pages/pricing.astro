@@ -1,28 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookCall from '../components/BookCall.astro';
-import Todo from '../components/Todo.astro';
 import Closing from '../components/Closing.astro';
-import { site, pilotIncludes } from '../data/site';
+import { offer, terms } from '../data/offer';
+import { site } from '../data/site';
+
+const includes = [
+  'One target customer profile',
+  'Lead research',
+  'Lead qualification',
+  'Email outreach',
+  'Follow-ups',
+  'A weekly report',
+  'Sending domains and inboxes',
+];
+const url = `${site.url}/pricing/`;
+const summary = 'We find US leads for your agency, qualify them, send outbound email and handle follow-ups.';
+const service = {
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: 'Managed AI SDR',
+  description: summary,
+  url,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: { '@type': 'Country', name: 'US' },
+  offers: {
+    '@type': 'Offer',
+    name: 'Pilot',
+    url,
+    price: offer.monthlyPrice,
+    priceCurrency: offer.currency,
+    description: `The pilot price covers ${terms.limits}.`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: offer.monthlyPrice,
+      priceCurrency: offer.currency,
+      unitText: 'month',
+      referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+    },
+  },
+};
 ---
 <Base
   title="Managed AI SDR Pricing | Falconise"
-  description="The Falconise pilot costs $1,500 a month, billed monthly in advance, with no long contract. See what is included and what is not."
+  description={`The Falconise pilot price is ${terms.priceMonthly} for ${terms.limits}, with ${terms.commitment}. See what is included and when billing starts.`}
+  schema={[service]}
 >
   <div class="wrap hero">
     <h1>Managed AI SDR pricing</h1>
-    <p class="lead">There is one plan: a pilot at $1,500 a month. It’s billed monthly in advance and there’s no long contract.</p>
+    <p class="lead">{summary} The pilot price is {terms.priceMonthly}.</p>
+    <p class="hero__note"><strong>Taking pilot clients.</strong></p>
   </div>
 
   <section class="row" style="border-top: 1px solid var(--rule)">
     <div class="wrap">
       <h2>The pilot</h2>
       <div class="row__body">
-        <p class="price">$1,500 <small>a month</small></p>
+        <p class="price">{terms.price} <small>a month, in {offer.currencyName}</small></p>
         <h3>What’s included</h3>
-        <ul>{pilotIncludes.map((i) => <li>{i}</li>)}</ul>
-        <h3>Volume limits</h3>
-        <p>{site.volumeLimits ?? <Todo>leads and emails included each month</Todo>}</p>
+        <ul>{includes.map((i) => <li>{i}</li>)}</ul>
+        <h3>Monthly limits</h3>
+        <p>The pilot price covers {terms.limits}. Each lead can get {terms.sequence}. These are limits, not promised results.</p>
+        <p>Need more? We’ll quote it on the call.</p>
         <div class="actions"><BookCall /></div>
       </div>
     </div>
@@ -30,18 +69,20 @@ import { site, pilotIncludes } from '../data/site';
 
   <section class="row">
     <div class="wrap">
-      <h2>What’s free</h2>
+      <h2>When billing starts</h2>
       <div class="row__body">
-        <p>Before the first call, we’ll audit the outbound email you send now. The audit and the call are both free. <a href="/free-audit/">See what we check</a></p>
+        <p>Setup and inbox warm-up usually take {terms.setup}. Warm-up means sending a small number of emails from new inboxes first, so email providers learn to trust them.</p>
+        <p>{terms.billing} There’s {terms.commitment}.</p>
       </div>
     </div>
   </section>
 
   <section class="row">
     <div class="wrap">
-      <h2>How payment works</h2>
+      <h2>Sending domains and inboxes</h2>
       <div class="row__body">
-        <p>You pay for each month before it starts. The pilot runs month to month, so you aren’t signing up for a year.</p>
+        <p>{terms.sending}</p>
+        <p>{terms.ownership}</p>
       </div>
     </div>
   </section>
@@ -64,9 +105,8 @@ import { site, pilotIncludes } from '../data/site';
     <div class="wrap">
       <h2>Is it worth it for you?</h2>
       <div class="row__body">
-        <p>Work out what one new client is usually worth to your agency, then compare that with $1,500 a month. If one good project wouldn’t cover several months of the pilot, outbound may not be the right place to spend the money.</p>
-        <p><a href="/guides/ai-sdr-cost/">See what other providers charge</a></p>
-        <p><a href="/compare/">Compare this with hiring, an agency or software</a></p>
+        <p>Work out what one new client is usually worth to your agency, then compare that with {terms.priceMonthly}. If one good project wouldn’t cover several months of the pilot, outbound may not be the right place to spend the money.</p>
+        <p>See <a href="/guides/ai-sdr-cost/">what other providers charge</a> and <a href="/compare/">how the options compare</a>.</p>
       </div>
     </div>
   </section>

@@ -1,10 +1,5 @@
 ---
 import { site } from '../data/site';
-import Todo from './Todo.astro';
 const { small = false } = Astro.props;
 ---
-{site.bookingUrl ? (
-  <a class:list={['btn', { 'btn--small': small }]} href={site.bookingUrl}>Book a call</a>
-) : (
-  <span class:list={['btn', { 'btn--small': small }]}>Book a call <Todo>Cal.com link</Todo></span>
-)}
+<a class:list={['btn', { 'btn--small': small }]} href={site.bookingUrl}>Book a call</a>

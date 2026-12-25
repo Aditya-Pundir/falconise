@@ -5,64 +5,39 @@ import SampleLead from '../components/SampleLead.astro';
 import Faqs from '../components/Faqs.astro';
 import Closing from '../components/Closing.astro';
 import { homeFaqs } from '../data/faqs';
+import { terms } from '../data/offer';
+import { founder } from '../data/site';
 ---
 <Base
   title="Falconise | Managed AI SDR for Software Agencies"
-  description="Falconise finds US companies that may need your agency’s development services, checks they fit, emails them and follows up. Free audit of your current outbound email."
+  description={`We find US companies that may need your agency’s development services, check they fit, email them and follow up. Pilot price: ${terms.priceMonthly}.`}
 >
   <div class="wrap hero">
     <h1>Managed AI SDR for software development agencies</h1>
-    <p class="lead">Falconise finds companies that may need your services, checks that they fit, emails them and follows up. You take the sales calls.</p>
+    <p class="lead">We find companies that may need your services, check that they fit, email them and follow up. You take the sales calls.</p>
     <div class="actions">
       <BookCall />
       <a href="/how-it-works/">See how it works</a>
     </div>
-    <p class="hero__note">Already sending outbound email? <a href="/free-audit/">We’ll audit it for free</a> before the first call.</p>
+    <p class="hero__note"><strong>Taking pilot clients.</strong> Already sending outbound email? <a href="/free-audit/">Get a free audit</a> before the first call.</p>
   </div>
 
   <div class="wrap" style="padding-bottom: var(--gap-section)">
-    <ol class="flow" aria-label="What Falconise does">
-      <li style="--i: 0"><strong>Find</strong><span>US companies like the clients you want</span></li>
-      <li style="--i: 1"><strong>Qualify</strong><span>Check each one against your criteria</span></li>
-      <li style="--i: 2"><strong>Email</strong><span>Send a message a person has approved</span></li>
-      <li style="--i: 3"><strong>Follow up</strong><span>Write again if there’s no reply</span></li>
+    <ol class="flow" aria-label="What we do">
+      <li><strong>Find</strong><span>US companies like the clients you want</span></li>
+      <li><strong>Qualify</strong><span>Check each one against your criteria</span></li>
+      <li><strong>Email</strong><span>Send a message a person has approved</span></li>
+      <li><strong>Follow up</strong><span>Write again if there’s no reply</span></li>
     </ol>
-    <p class="flow__end">Then you talk to the people who are interested.</p>
   </div>
 
   <SampleLead />
 
   <section class="row">
     <div class="wrap">
-      <h2>Free audit of your outbound email</h2>
-      <div class="row__body">
-        <p>If you already send outbound email, send us what you use now. We’ll review it for free before the first call and tell you what we would change.</p>
-        <p>You can use our notes whether or not you hire us.</p>
-        <p><a href="/free-audit/">See what we check</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="row">
-    <div class="wrap">
       <h2>What is a managed AI SDR?</h2>
       <div class="row__body">
-        <p>An SDR, or sales development representative, finds and contacts potential customers. A managed AI SDR uses AI for much of that work, with a provider running it for you.</p>
-        <p>Falconise is the provider. You don’t have to run the software yourself.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="row">
-    <div class="wrap">
-      <h2>What we do</h2>
-      <div class="row__body">
-        <dl class="list">
-          <div><dt>Find leads</dt><dd>We build a list of US companies that match the clients you want.</dd></div>
-          <div><dt>Qualify them</dt><dd>We check each one against criteria agreed with you.</dd></div>
-          <div><dt>Run outbound</dt><dd>We write and send the first emails. A person approves each one before it goes out.</dd></div>
-          <div><dt>Handle follow-ups</dt><dd>We follow up with people who don’t reply, and pass interested ones to you.</dd></div>
-        </dl>
+        <p>An SDR, or sales development representative, finds and contacts potential customers. A managed AI SDR uses AI for much of that work, with a provider running it for you. At Falconise, we do this for software development agencies in the US.</p>
       </div>
     </div>
   </section>
@@ -71,8 +46,16 @@ import { homeFaqs } from '../data/faqs';
     <div class="wrap">
       <h2>Built for agencies that sell development work</h2>
       <div class="row__body">
-        <p>Referrals are good, but you can’t schedule them. Outbound gives you another way to find projects.</p>
-        <p>It also takes steady work, which is hard to keep up when the same people run sales and delivery.</p>
+        <p>Referrals are good, but you can’t schedule them. Outbound gives you another way to find projects. It also takes steady work, which is hard to keep up when the same people run sales and delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>Free audit of your outbound email</h2>
+      <div class="row__body">
+        <p>Send us the emails you use now. We’ll tell you what we would change, whether or not you hire us. <a href="/free-audit/">See what we check</a></p>
       </div>
     </div>
   </section>
@@ -82,10 +65,9 @@ import { homeFaqs } from '../data/faqs';
       <h2>How it starts</h2>
       <div class="row__body">
         <ol class="steps">
-          <li><h3>We audit what you send now</h3><p>This is free and happens before the first call. If you don’t send outbound email yet, we skip it.</p></li>
-          <li><h3>We talk</h3><p>You tell us what you sell, who buys it and who you don’t want to work with.</p></li>
-          <li><h3>We set it up</h3><p>We agree on the target customer, the criteria and the message.</p></li>
-          <li><h3>We run it</h3><p>We handle the emails and follow-ups. You get the interested replies and a weekly report.</p></li>
+          <li><h3>We talk</h3><p>You tell us what you sell, who buys it and who to leave out.</p></li>
+          <li><h3>We set it up</h3><p>We agree on the target customer, the criteria and the message, and warm up the inboxes. This usually takes {terms.setup}.</p></li>
+          <li><h3>We start sending</h3><p>You get the interested replies and a weekly report.</p></li>
         </ol>
       </div>
     </div>
@@ -108,7 +90,7 @@ import { homeFaqs } from '../data/faqs';
           <ul>
             <li>are still working out what you sell</li>
             <li>want to reach companies outside the US</li>
-            <li>need guaranteed deals, because we can’t promise those</li>
+            <li>need guaranteed meetings, because we can’t promise those</li>
           </ul>
         </div>
       </div>
@@ -117,21 +99,19 @@ import { homeFaqs } from '../data/faqs';
 
   <section class="row">
     <div class="wrap">
-      <h2>Pricing</h2>
+      <h2>Pilot price</h2>
       <div class="row__body">
-        <p class="price">$1,500 <small>a month for the pilot</small></p>
-        <p>Billed monthly in advance, with no long contract. It covers one target customer profile, lead research, qualification, email outreach, follow-ups and a weekly report.</p>
-        <p><a href="/pricing/">See pricing</a></p>
+        <p class="price">{terms.price} <small>a month</small></p>
+        <p>Covers {terms.limits}, with {terms.commitment}. <a href="/pricing/">See pricing</a></p>
       </div>
     </div>
   </section>
 
   <section class="row">
     <div class="wrap">
-      <h2>Who runs Falconise</h2>
+      <h2>Our founder</h2>
       <div class="row__body">
-        <p>Falconise was founded by Aditya, who has years of experience in web development. It is based in India and works with software agencies in the US.</p>
-        <p><a href="/about/">About Falconise</a></p>
+        <p>Led by {founder.name}, {founder.background}. <a href="/about/">About Falconise</a></p>
       </div>
     </div>
   </section>
@@ -146,5 +126,5 @@ import { homeFaqs } from '../data/faqs';
     </div>
   </section>
 
-  <Closing />
+  <Closing audit={false} />
 </Base>

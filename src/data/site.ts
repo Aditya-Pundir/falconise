@@ -1,33 +1,37 @@
 // Facts about Falconise. Leave a value as null until it is confirmed.
-// Every null marked "launch" shows a TODO on the site and blocks the
-// production build. See scripts/check.mjs.
+// Every null shows a TODO on the site and blocks the production build.
+// Our price, limits and billing terms are in offer.ts.
 
 export const site = {
   name: 'Falconise',
   url: 'https://falconise.com',
   email: 'hello@falconise.com',
-
-  // launch
-  bookingUrl: null as string | null, // Cal.com link, 20-minute call
-  analyticsToken: null as string | null, // Cloudflare Web Analytics site token
-  volumeLimits: null as string | null, // e.g. leads and emails per month in the pilot
-  legalName: null as string | null,
-  postalAddress: null as string | null,
-  dataTools: null as string | null, // tools that handle client and prospect data
-  retention: null as string | null, // how long data is kept
-
-  // optional
-  founderPhoto: null as { src: string; width: number; height: number } | null,
-  socials: [] as { label: string; url: string }[], // confirmed profiles only
+  bookingUrl: 'https://cal.com/aditya-pundir-yav6tb/20-min-meeting',
+  analyticsToken: '69106496baa74178a21fea269318164d', // Cloudflare Web Analytics, public by design
+  legalName: 'Aditya Pundir', // the sole proprietor, shown on the privacy page
 };
 
-export const pilotIncludes = [
-  'One target customer profile',
-  'Lead research',
-  'Lead qualification',
-  'Email outreach',
-  'Follow-ups',
-  'A weekly report',
+export const founder = {
+  name: 'Aditya Pundir',
+  background: 'an engineer with a background in agency software and AI automation',
+};
+
+// The founder and guide author in schema
+export const founderSchema = {
+  '@type': 'Person',
+  '@id': `${site.url}/#founder`,
+  name: founder.name,
+  jobTitle: 'Founder',
+  url: `${site.url}/about/`,
+};
+
+// Tools that handle personal data. Shown on the privacy page.
+export const tools = [
+  { use: 'Hosting', name: 'Netlify' },
+  { use: 'Analytics', name: 'Cloudflare' },
+  { use: 'Booking', name: 'Cal.com' },
+  { use: 'Email', name: 'Hostinger' },
+  { use: 'Payments', name: 'Skydo' },
 ];
 
 export const nav = [
@@ -39,32 +43,44 @@ export const nav = [
   { label: 'About', href: '/about/' },
 ];
 
-// Newest facts first. Update `checked` only after rereading every source.
 export const guides = [
   {
     href: '/guides/ai-sdr-cost/',
     title: 'What an AI SDR costs',
     summary: 'Prices from the vendors’ own pages, next to the cost of outsourced and in-house SDRs.',
-    checked: '2026-12-26',
+    published: '2026-12-26',
+    modified: '2026-12-26',
   },
   {
     href: '/guides/outbound-email-audit/',
     title: 'How to audit your outbound email',
     summary: 'Six checks you can do yourself, in the order that matters.',
-    checked: '2026-12-26',
+    published: '2026-12-26',
+    modified: '2026-12-26',
   },
   {
     href: '/guides/us-cold-email-rules/',
     title: 'US cold email rules',
     summary: 'What the CAN-SPAM Act and Gmail ask of you, in plain words.',
-    checked: '2026-12-26',
+    published: '2026-12-26',
+    modified: '2026-12-26',
   },
 ];
 
-export const pages: { path: string; lastmod?: string }[] = [
-  { path: '/' },
-  ...nav.map((n) => ({ path: n.href })),
-  { path: '/free-audit/' },
-  ...guides.map((g) => ({ path: g.href, lastmod: g.checked })),
-  { path: '/privacy/' },
+// Every page, for the sitemap and breadcrumbs.
+// Change `modified` when the content of a page changes.
+export const pages: { path: string; name: string; modified: string }[] = [
+  { path: '/', name: 'Home', modified: '2026-12-26' },
+  { path: '/how-it-works/', name: 'How it works', modified: '2026-12-26' },
+  { path: '/pricing/', name: 'Pricing', modified: '2026-12-26' },
+  { path: '/compare/', name: 'Compare', modified: '2026-12-26' },
+  { path: '/guides/', name: 'Guides', modified: '2026-12-26' },
+  ...guides.map((g) => ({ path: g.href, name: g.title, modified: g.modified })),
+  { path: '/faq/', name: 'FAQ', modified: '2026-12-26' },
+  { path: '/about/', name: 'About', modified: '2026-12-26' },
+  { path: '/free-audit/', name: 'Free audit', modified: '2026-12-26' },
+  { path: '/privacy/', name: 'Privacy', modified: '2026-12-26' },
 ];
+
+export const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

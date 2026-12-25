@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
+import { terms } from '../data/offer';
 ---
 <Base
   title="How Our Managed AI SDR Works | Falconise"
-  description="How Falconise runs outbound email for software agencies: a free audit, setup, lead research, qualification, approved emails, follow-ups and handover."
+  description="How a managed AI SDR for software agencies runs, step by step: free audit, setup, lead research, qualification, approved emails and follow-ups."
 >
   <div class="wrap hero">
     <h1>How our managed AI SDR works</h1>
@@ -19,10 +20,11 @@ import Closing from '../components/Closing.astro';
           <li><h3>Free audit</h3><p>If you already send outbound email, we review it before the first call and tell you what we would change. It’s free. <a href="/free-audit/">See what we check</a></p></li>
           <li><h3>First call</h3><p>We talk for 20 minutes about what you sell, who buys it and how you find work now. If outbound email looks like a poor fit, we’ll tell you.</p></li>
           <li><h3>Target customer profile</h3><p>We agree on one type of company to go after: industry, size, location and signs that they may need development work. We also agree on who to leave out.</p></li>
+          <li><h3>Setup and inbox warm-up</h3><p>This usually takes {terms.setup}. {terms.sending} {terms.ownership}</p><p>{terms.billing}</p></li>
           <li><h3>Lead research</h3><p>We look for US companies that match the profile and find the right person to contact at each one.</p></li>
           <li><h3>Qualification</h3><p>We check every lead against the criteria and write down why it fits. Leads that don’t fit are dropped.</p></li>
-          <li><h3>First email</h3><p>AI drafts an email based on the research. A person reads and approves it before it is sent.</p></li>
-          <li><h3>Follow-up</h3><p>If there’s no reply, we follow up by email. A person approves these too. If someone asks us to stop, we stop.</p></li>
+          <li><h3>First email</h3><p>AI drafts an email based on the research. A person reads it before it is sent.</p></li>
+          <li><h3>Follow-up</h3><p>If there’s no reply, we follow up. Each lead can get {terms.sequence}, and a person approves them all. If someone asks us to stop, we stop.</p></li>
           <li><h3>Handover</h3><p>When someone is interested, we pass you the reply and our notes on the company. You take the conversation from there.</p></li>
           <li><h3>Weekly report</h3><p>You get a report every week on the work done.</p></li>
         </ol>
@@ -45,13 +47,13 @@ import Closing from '../components/Closing.astro';
           </ul>
         </div>
         <div style="margin-top: 0">
-          <h3>Falconise</h3>
+          <h3>We</h3>
           <ul>
-            <li>Researches and qualifies leads</li>
-            <li>Writes, approves and sends the emails</li>
-            <li>Follows up when there’s no reply</li>
-            <li>Runs the software</li>
-            <li>Sends you a weekly report</li>
+            <li>Research and qualify leads</li>
+            <li>Write, approve and send the emails</li>
+            <li>Follow up when there’s no reply</li>
+            <li>Run the software</li>
+            <li>Send you a weekly report</li>
           </ul>
         </div>
       </div>

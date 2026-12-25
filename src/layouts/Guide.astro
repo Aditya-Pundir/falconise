@@ -1,16 +1,32 @@
 ---
 import Base from './Base.astro';
 import Closing from '../components/Closing.astro';
-import { guides } from '../data/site';
+import { guides, founder, founderSchema, longDate, site } from '../data/site';
 interface Props { title: string; description: string; heading: string }
 const { title, description, heading } = Astro.props;
 const guide = guides.find((g) => g.href === Astro.url.pathname)!;
-const date = new Date(guide.checked).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const url = site.url + guide.href;
+const article = {
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: heading,
+  description,
+  mainEntityOfPage: url,
+  image: `${site.url}/og.png`,
+  author: founderSchema,
+  publisher: { '@id': `${site.url}/#organization` },
+  datePublished: guide.published,
+  dateModified: guide.modified,
+};
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} schema={[article]}>
   <div class="wrap hero">
     <h1>{heading}</h1>
-    <p class="meta">Published by Falconise. Sources last checked <time datetime={guide.checked}>{date}</time>.</p>
+    <p class="meta">
+      By <a href="/about/" rel="author">{founder.name}</a>, founder of Falconise<br />
+      Published <time datetime={guide.published}>{longDate(guide.published)}</time>.
+      Updated <time datetime={guide.modified}>{longDate(guide.modified)}</time>.
+    </p>
   </div>
   <slot />
   <section class="row">

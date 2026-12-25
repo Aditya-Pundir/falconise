@@ -10,7 +10,6 @@
   --pad: clamp(1.25rem, 5vw, 3rem);
   --gap-section: clamp(3.5rem, 9vw, 7rem);
   --top: 4.5rem;
-  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 @font-face {
@@ -66,7 +65,7 @@ a.btn:hover { background: var(--green-dark); color: #fff; }
 @media (max-width: 63.99rem) { .btn--small .todo { display: none; } }
 
 /* Header: stays in view while you scroll */
-.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); view-transition-name: top; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .top__inner { display: flex; align-items: center; gap: 1rem; min-height: var(--top); }
 .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
 .brand:hover { color: var(--ink); }
@@ -76,7 +75,6 @@ a.btn:hover { background: var(--green-dark); color: #fff; }
 .top__links a::after { content: ""; position: absolute; inset: auto 0 0.15rem; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; }
 .top__links a:hover, .menu a:hover { color: var(--green); }
 .top__links a:hover::after, .top__links a[aria-current]::after { transform: scaleX(1); }
-.top__links a[aria-current]::after { view-transition-name: nav-mark; }
 .top__links a[aria-current], .menu a[aria-current] { color: var(--green); }
 
 .menu-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: 0; padding: 0.75rem 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
@@ -92,7 +90,7 @@ a.btn:hover { background: var(--green-dark); color: #fff; }
 /* Hero */
 .hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem); }
 .lead { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.5; color: var(--ink-2); max-width: 38em; margin-top: 1.5rem; }
-.hero__note { margin-top: 1.5rem; }
+.hero__note { margin-top: 1.5rem; max-width: 40rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
 
 /* Four steps, divided by the slash from the logo */
@@ -101,7 +99,6 @@ a.btn:hover { background: var(--green-dark); color: #fff; }
 .flow li::before { content: ""; position: absolute; left: 0.8rem; top: 1rem; bottom: 1rem; width: 3px; background: var(--green); transform: skewX(-14deg); }
 .flow strong { display: block; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
 .flow span { color: var(--ink-2); }
-.flow__end { margin-top: 1rem; font-weight: 600; }
 @media (min-width: 60rem) {
   .flow { grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--ink); }
   .flow li { border: 0; padding: 2rem 1.5rem 2rem 4.6rem; min-height: 11rem; }
@@ -147,7 +144,6 @@ a.btn:hover { background: var(--green-dark); color: #fff; }
 .row__body > h3:not(:first-child) { margin-top: 2rem; }
 .row__body ul { padding-left: 1.2rem; }
 .row__body li + li { margin-top: 0.4rem; }
-.row__body--wide { max-width: none; }
 @media (min-width: 60rem) {
   .row > .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   .row--full > .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -176,18 +172,27 @@ a.btn:hover { background: var(--green-dark); color: #fff; }
 .faq h3 { font-size: 1.2rem; }
 .faq p { margin-top: 0.3rem; color: var(--ink-2); }
 
-.scroll { overflow-x: auto; }
-.scroll-hint { color: var(--ink-2); }
-@media (min-width: 68rem) { .scroll-hint { display: none; } }
-table { border-collapse: collapse; width: 100%; min-width: 56rem; }
+table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 0.95rem 1.25rem 0.95rem 0; border-bottom: 1px solid var(--rule); }
 thead th, thead td { border-bottom-color: var(--ink); }
 thead th { font-size: 1.125rem; }
-tbody th { font-weight: 600; width: 11rem; }
-@media (max-width: 45rem) { table { min-width: 46rem; } tbody th { width: 7rem; } }
-th.us, td.us { background: var(--tint); padding-left: 1.25rem; }
-tr.us > * { background: var(--tint); }
-tr.us > th { padding-left: 0.75rem; }
+tbody th { font-weight: 600; width: 13rem; }
+.us { background: var(--tint); }
+th.us, td.us, tr.us > th { padding-left: 1rem; }
+@media (min-width: 60rem) { th.us + th, td.us + td { padding-left: 1.25rem; } }
+/* Below this width each row becomes a block and each option gets its own line */
+@media (max-width: 59.99rem) {
+  table, tbody, tr, tbody th, td { display: block; width: auto; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { padding-block: 1.25rem; border-bottom: 1px solid var(--ink); }
+  tbody th { border: 0; padding: 0 0 0.6rem; font-size: 1.2rem; }
+  td { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; padding: 0.6rem 0.75rem; border-top: 1px solid var(--rule); border-bottom: 0; }
+  td::before { content: attr(data-label); color: var(--ink-2); }
+  td.us { padding-left: 0.75rem; }
+  td.us::before { color: var(--ink); font-weight: 600; }
+  tr.us { padding-inline: 0.75rem; }
+  tr.us > th { padding-left: 0; }
+}
 
 .closing { background: var(--tint); position: relative; overflow: hidden; padding-block: var(--gap-section); }
 .closing::after { content: ""; position: absolute; right: 14%; top: -10%; bottom: -10%; width: 1.4rem; background: var(--paper); transform: skewX(-30.7deg); }
@@ -216,64 +221,16 @@ tr.us > th { padding-left: 0.75rem; }
 .example { border: 1px solid var(--rule); background: var(--sheet); border-radius: 4px; padding: 1rem 1.25rem; }
 .example > strong { display: block; margin-bottom: 0.3rem; }
 
-/* Motion. CSS only: browsers without support, and people who ask for
-   reduced motion, get the same page standing still. */
+/* Breadcrumbs */
+.crumbs { padding-top: 1.5rem; }
+.crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; }
+.crumbs li + li::before { content: "/"; margin-inline: 0.6rem; color: var(--ink-2); }
+.crumbs [aria-current] { color: var(--ink-2); }
+.crumbs + .hero { padding-top: clamp(1.75rem, 4vw, 3.25rem); }
+
+/* Hover and press feedback only. No fade-ins or scroll animations. */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
   a, .btn, .cards h2 { transition: color 0.2s, background-color 0.2s; }
-  .btn { transition: background-color 0.2s, transform 0.2s var(--ease); }
-  a.btn:hover { transform: translateY(-2px); }
-  a.btn:active { transform: translateY(0) scale(0.98); }
-  .top__links a::after { transition: transform 0.35s var(--ease); }
-  .cards a { transition: padding-left 0.35s var(--ease); }
-  .cards a:hover { padding-left: 0.75rem; }
-
-  .menu { opacity: 0; transform: translateY(-0.75rem); transition: opacity 0.25s, transform 0.35s var(--ease), display 0.35s allow-discrete, overlay 0.35s allow-discrete; }
-  .menu:popover-open { opacity: 1; transform: none; }
-  @starting-style { .menu:popover-open { opacity: 0; transform: translateY(-0.75rem); } }
-  .menu-btn__bars { transition: height 0.3s var(--ease); }
-  body:has(.menu:popover-open) .menu-btn__bars { height: 0.25rem; }
-
-  /* Page to page: the header holds still, the green marker slides, the page fades */
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: fade-out 0.16s ease-in both; }
-  ::view-transition-new(root) { animation: fade-in 0.32s 0.08s ease-out both; }
-  ::view-transition-group(nav-mark) { animation-duration: 0.45s; animation-timing-function: var(--ease); }
-
-  /* On load. Headings move but never start hidden, so the page still paints at once. */
-  .hero h1, .hero .lead { animation: settle 0.7s var(--ease) both; }
-  .hero .lead { animation-delay: 0.06s; }
-  .hero .actions, .hero__note { animation: rise 0.7s 0.15s var(--ease) both; }
-  .hero__note { animation-delay: 0.22s; }
-
-  @media (min-width: 60rem) {
-    .flow li > * { animation: rise 0.6s calc(0.3s + var(--i) * 0.16s) var(--ease) both; }
-    .flow li::before { animation: draw 0.6s calc(0.25s + var(--i) * 0.16s) var(--ease) both; }
-    .flow__end { animation: rise 0.6s 1s var(--ease) both; }
-  }
-
-  /* As you scroll */
-  @supports (animation-timeline: view()) {
-    .row h2, .row__body > :not(dl, ol, .faqs, .fit), .list > div, .steps li, .faq, .fit > div,
-    .sample__head, .sheet, .cards a, .closing__inner > * {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 16%;
-    }
-    .closing::after { animation: slide linear both; animation-timeline: view(); }
-    .top { animation: lift linear both; animation-timeline: scroll(); animation-range: 0 6rem; }
-  }
-  @media (max-width: 59.99rem) {
-    @supports (animation-timeline: view()) {
-      .flow li { animation: rise linear both; animation-timeline: view(); animation-range: cover 0% cover 16%; }
-    }
-  }
+  .top__links a::after { transition: transform 0.25s ease-out; }
 }
-@keyframes settle { from { transform: translateY(1.25rem); } }
-@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
-@keyframes draw { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
-@keyframes slide { from { transform: translateX(9rem) skewX(-30.7deg); } to { transform: translateX(-9rem) skewX(-30.7deg); } }
-@keyframes lift { from { box-shadow: 0 0 0 rgb(17 24 39 / 0); } to { box-shadow: 0 0.5rem 1.5rem -0.75rem rgb(17 24 39 / 0.18); } }
-@keyframes fade-out { to { opacity: 0; } }
-@keyframes fade-in { from { opacity: 0; } }
-@media print { *, *::before, *::after { animation: none !important; } .top { position: static; } }
+@media print { .top { position: static; } }

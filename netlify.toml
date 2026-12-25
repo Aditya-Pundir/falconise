@@ -1,14 +1,14 @@
 # Previews build with TODO markers visible.
-# Production also runs check:launch, which fails while any TODO is left.
+# The production build fails while any TODO is left.
 [build]
-  command = "npm run build && npm run check"
+  command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
 
 [context.production]
-  command = "npm run build && npm run check:launch"
+  command = "npm run build:production"
 
 [[headers]]
   for = "/*"

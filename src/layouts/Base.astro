@@ -3,34 +3,41 @@ import '../styles/global.css';
 import fontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import BookCall from '../components/BookCall.astro';
-import { site, nav } from '../data/site';
+import { site, nav, pages, founderSchema } from '../data/site';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  schema?: object[]; // extra JSON-LD for this page. It must match the visible text.
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const image = `${site.url}/og.png`;
 const here = Astro.url.pathname;
 // "page" on the page itself, "true" on its parent section (e.g. a guide under Guides)
 const current = (href: string) => (here === href ? 'page' : here.startsWith(href) ? 'true' : undefined);
 
-const schema = {
-  '@context': 'https://schema.org',
+const parts = here.split('/').filter(Boolean);
+const crumbs = noindex || here === '/' ? [] : ['/', ...parts.map((_, i) => `/${parts.slice(0, i + 1).join('/')}/`)].map((path) => pages.find((p) => p.path === path)!);
+
+const organization = {
   '@type': 'Organization',
   '@id': `${site.url}/#organization`,
   name: site.name,
-  ...(site.legalName && { legalName: site.legalName }),
   url: `${site.url}/`,
   logo: `${site.url}/logo.png`,
   email: site.email,
   description: 'Managed AI SDR for software development agencies in the US.',
-  founder: { '@type': 'Person', name: 'Aditya', jobTitle: 'Founder' },
+  // only where the page names the founder
+  ...(['/', '/about/'].includes(here) && { founder: founderSchema }),
   address: { '@type': 'PostalAddress', addressCountry: 'IN' },
-  ...(site.socials.length && { sameAs: site.socials.map((s) => s.url) }),
 };
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: site.url + c.path })),
+};
+const graph = { '@context': 'https://schema.org', '@graph': [organization, ...(crumbs.length ? [breadcrumb] : []), ...schema] };
 ---
 <!doctype html>
 <html lang="en">
@@ -56,12 +63,10 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Falconise. Managed AI SDR for software development agencies." />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
-    {site.analyticsToken ? (
-      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
-    ) : (
-      <Fragment set:html="<!-- TODO: Cloudflare Web Analytics token -->" />
+    {import.meta.env.MODE === 'production' && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
     )}
   </head>
   <body>
@@ -79,7 +84,14 @@ const schema = {
     <nav class="menu" id="menu" popover aria-label="Mobile">
       {[...nav, { label: 'Free audit', href: '/free-audit/' }].map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
     </nav>
-    <main id="main"><slot /></main>
+    <main id="main">
+      {crumbs.length > 0 && (
+        <nav class="wrap crumbs" aria-label="Breadcrumb">
+          <ol>{crumbs.map((c) => <li>{c.path === here ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol>
+        </nav>
+      )}
+      <slot />
+    </main>
     <footer class="foot">
       <div class="wrap foot__inner">
         <p><strong>Falconise</strong><br />Managed AI SDR for software development agencies in the US. Based in India.</p>
@@ -87,7 +99,6 @@ const schema = {
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
           <a href="/free-audit/">Free audit</a>
           <a href="/privacy/">Privacy</a>
-          {site.socials.map((s) => <a href={s.url}>{s.label}</a>)}
         </nav>
         <p><a href={`mailto:${site.email}`}>{site.email}</a><br />© {new Date().getFullYear()} Falconise</p>
       </div>
