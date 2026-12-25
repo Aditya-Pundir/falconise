@@ -19,7 +19,7 @@ export default function SEO() {
             "https://twitter.com/falconise",
             "https://github.com/falconise"
           ],
-          "description": "Falconise is the #1 AI Agent Builder and Automation Experts. We build AI agents for enterprises, automation, and customer engagement.",
+          "description": "Falconise is an AI agent builder and automation agency. We build AI agents for enterprises, automation, and customer engagement.",
           "knowsAbout": [
             "AI Agents",
             "AI Agent Builder",

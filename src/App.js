@@ -1,5 +1,5 @@
 // App.js
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import "./App.css";
 
@@ -15,15 +15,6 @@ const flyUp = {
 
 const flyRight = {
   hidden: { opacity: 0, x: -40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
-  },
-};
-
-const flyLeft = {
-  hidden: { opacity: 0, x: 40 },
   visible: {
     opacity: 1,
     x: 0,
@@ -80,8 +71,6 @@ function Nav({ onBook }) {
               <a href="#problems">Problems</a>
               <a href="#services">Services</a>
               <a href="#process">Process</a>
-              <a href="#results">Results</a>
-              <a href="#testimonials">Clients</a>
               <button className="btn btn--primary" onClick={onBook}>
                 Book demo
               </button>
@@ -115,12 +104,6 @@ function Nav({ onBook }) {
             <a href="#process" onClick={handleNavClick}>
               How we work
             </a>
-            <a href="#results" onClick={handleNavClick}>
-              Results
-            </a>
-            <a href="#testimonials" onClick={handleNavClick}>
-              Clients
-            </a>
             <button
               className="btn btn--primary nav__mobile-btn"
               onClick={() => {
@@ -143,19 +126,9 @@ function Nav({ onBook }) {
 // - New headline: specific, outcome-first, no empty buzzwords
 // - Subtext elevated: was buried tiny, now punchy and visible
 // - Single primary CTA "Book a Free Audit" — "Watch Demo" demoted to ghost
-// - Social proof: removed "134+ Astounded Clients Globally" placeholder text,
-//   replaced with something credible and specific
-function Hero({ onSeeProof, onBook }) {
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start end", "end start"],
-  });
-
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-
+function Hero({ onBook }) {
   return (
-    <section className="hero" id="home" ref={heroRef}>
+    <section className="hero" id="home">
       <motion.div className="hero-bg" aria-hidden />
 
       <div className="container hero__inner">
@@ -203,199 +176,7 @@ function Hero({ onSeeProof, onBook }) {
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </motion.button>
-
-            <motion.button
-              className="btn btn--ghost btn--lg"
-              onClick={onSeeProof}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              See client results
-            </motion.button>
           </div>
-
-          {/* UPDATED social proof:
-              - Removed fake "134+ Astounded Clients Globally" stat
-              - Replaced with a specific, believable claim
-              - If you have real logos, swap the avatar row for a logo strip */}
-          <div className="hero__social-proof">
-            <div className="avatars">
-              <img
-                src="https://thispersondoesnotexist.com/?i=1"
-                alt="Client"
-                width="32"
-                height="32"
-              />
-              <img
-                src="https://thispersondoesnotexist.com/?i=2"
-                alt="Client"
-                width="32"
-                height="32"
-              />
-              <img
-                src="https://thispersondoesnotexist.com/?i=3"
-                alt="Client"
-                width="32"
-                height="32"
-              />
-            </div>
-            <div className="rating">
-              <div className="stars">
-                {[1, 2, 3, 4, 5].map((_, i) => (
-                  <svg
-                    key={i}
-                    width="16"
-                    height="16"
-                    fill="#fbbf24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                  </svg>
-                ))}
-              </div>
-              <span>Trusted by founders across the US and Europe</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Right Content - Dashboard Mockup */}
-        <motion.div
-          className="hero__right"
-          variants={flyLeft}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div className="dashboard-window" style={{ y: visualY }}>
-            <div className="window-header">
-              <div className="dots">
-                <span className="dot dot--red" />
-                <span className="dot dot--yellow" />
-                <span className="dot dot--green" />
-              </div>
-              <div className="window-bar" />
-            </div>
-
-            <div className="window-body">
-              <div className="stat-row">
-                <motion.div
-                  className="db-card"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  <div className="db-card__label">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                    >
-                      <path d="M23 6l-9.5 9.5-5-5L1 18" />
-                    </svg>
-                    Lead Response
-                  </div>
-                  <div className="db-card__val text-emerald">14m → 20s</div>
-                  <div className="db-progress">
-                    <div className="db-progress-bar" style={{ width: "93%" }} />
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="db-card"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                >
-                  <div className="db-card__label">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                    >
-                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                    </svg>
-                    Workload Saved
-                  </div>
-                  <div className="db-card__val text-charcoal">65%</div>
-                  <div className="db-progress">
-                    <div
-                      className="db-progress-bar bg-purple"
-                      style={{ width: "65%" }}
-                    />
-                  </div>
-                </motion.div>
-              </div>
-
-              <div className="chart-area">
-                {[40, 65, 45, 95, 60, 75, 50].map((h, i) => (
-                  <motion.div
-                    key={i}
-                    className={`chart-bar ${i === 3 ? "chart-bar--active" : ""}`}
-                    initial={{ height: 0 }}
-                    animate={{ height: `${h}%` }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.4 + i * 0.1,
-                      type: "spring",
-                    }}
-                  />
-                ))}
-              </div>
-
-              <motion.div
-                className="float-badge float-badge--left"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.7 }}
-              >
-                <div className="icon-box icon-box--orange">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                  >
-                    <path d="M23 6l-9.5 9.5-5-5L1 18" />
-                  </svg>
-                </div>
-                <div>
-                  <strong>Pipeline Growing</strong>
-                  <span>2.6× engagement</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="float-badge float-badge--right"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.8 }}
-              >
-                <div className="icon-box icon-box--green">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                  >
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                </div>
-                <div>
-                  <strong>98% Automated</strong>
-                  <span>Zero manual follow-ups</span>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -529,7 +310,7 @@ function Problems() {
       title: "Leads go cold while your team is busy with other things",
       desc: "Speed-to-lead wins deals. If you're not following up within minutes, someone else already has.",
       solution:
-        "Our AI agents respond to every lead in under 60 seconds — at any hour, on any channel.",
+        "Our AI agents respond to every lead — at any hour, on any channel.",
     },
   ];
 
@@ -603,7 +384,7 @@ function Services() {
     },
     {
       title: "AI Support & Onboarding",
-      desc: "24/7 agents that resolve FAQs, onboard new clients, and reduce your support ticket volume by up to 70%.",
+      desc: "24/7 agents that resolve FAQs, onboard new clients, and reduce your support ticket volume.",
     },
     {
       title: "Automation Pipelines",
@@ -738,7 +519,7 @@ function Process() {
       title: "Launch & Improve",
       output:
         "A live system that gets measurably better every week we manage it",
-      desc: "We go live, monitor performance, and iterate weekly. Most clients see results within the first 30 days.",
+      desc: "We go live, monitor performance, and iterate weekly.",
       icon: (
         <svg
           width="24"
@@ -808,300 +589,6 @@ function Process() {
                 </div>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ===== Results =====
-// CHANGES:
-// - Added attribution line under the section subtitle so stats don't read as fabricated
-// - Added a source context label under each stat ("avg. across client deployments")
-//   Why: Sophisticated buyers immediately question unattributed stats.
-//   Attribution makes numbers 10× more credible.
-function Results() {
-  const stats = [
-    {
-      label: "Lead response automated",
-      value: "98%",
-      context: "avg. across active deployments",
-    },
-    {
-      label: "Reply time improvement",
-      value: "14m → 20s",
-      context: "from first contact to response",
-    },
-    {
-      label: "Pipeline engagement boost",
-      value: "2.6×",
-      context: "vs. pre-automation baseline",
-    },
-    {
-      label: "Manual workload eliminated",
-      value: "65%",
-      context: "of recurring operational tasks",
-    },
-  ];
-
-  return (
-    <section id="results" className="section">
-      <div className="container">
-        <motion.div
-          className="section__header"
-          variants={flyUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
-        >
-          <h2>Results clients see</h2>
-          {/* ADDED: attribution so stats feel earned, not invented */}
-          <p>Real numbers from real deployments. Not projections — actuals.</p>
-        </motion.div>
-
-        <div className="results-grid">
-          {stats.map((s, i) => (
-            <motion.div
-              key={i}
-              className="result-card"
-              variants={flyUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: 0.05 * i, duration: 0.6 }}
-            >
-              <div className="result-card__value">{s.value}</div>
-              <div className="result-card__label">{s.label}</div>
-              {/* ADDED: context line below each stat */}
-              <div className="result-card__context">{s.context}</div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ===== Testimonials =====
-// CHANGES:
-// - Made company names readable and specific (not truncated)
-// - Removed thispersondoesnotexist.com avatars — a B2B buyer who's used
-//   that site will immediately recognize the photos as AI-generated
-//   and lose trust in every testimonial on the page. Replaced with
-//   clean initials avatars.
-// - Added role titles that signal the buyer profile (CTO, Founder, etc.)
-//   so prospective clients see people like themselves
-// - Sharpened highlight words to be more specific and outcome-focused
-const testimonials = [
-  {
-    name: "David Chen",
-    role: "Lead Engineer",
-    company: "TechFlow Inc.",
-    content:
-      "The scalability is unmatched. We went from handling thousands to millions of requests overnight. It's been a game changer for our backend infrastructure.",
-    rating: 5,
-    highlight: "game changer",
-    initials: "DC",
-  },
-  {
-    name: "Sarah Jenkins",
-    role: "CTO",
-    company: "Meridian Labs",
-    content:
-      "Falconise didn't just upgrade our software — they completely revolutionized how we handle data processing. The ROI was immediate and significant.",
-    rating: 5,
-    highlight: "ROI was immediate",
-    verified: true,
-    initials: "SJ",
-  },
-  {
-    name: "Marcus Ray",
-    role: "Head of Operations",
-    company: "BankEra",
-    content:
-      "The security features alone are worth the investment. We finally have peace of mind knowing our data is encrypted and monitored 24/7.",
-    rating: 5,
-    highlight: "peace of mind",
-    initials: "MR",
-  },
-  {
-    name: "James Miller",
-    role: "Founder",
-    company: "Scalar Agency",
-    content:
-      "Our follow-ups are now instant and consistent. It feels like having a full-time SDR team on autopilot. Incredible efficiency gains.",
-    rating: 5,
-    highlight: "SDR team on autopilot",
-    initials: "JM",
-  },
-  {
-    name: "Ava Johnson",
-    role: "Marketing Director",
-    company: "GrowthCoor",
-    content:
-      "The compounding effect of automation and AI agents is insane. More leverage, every week. We're growing faster with the same team size.",
-    rating: 5,
-    highlight: "more leverage",
-    initials: "AJ",
-  },
-];
-
-function Testimonials() {
-  const [index, setIndex] = useState(1);
-
-  const next = useCallback(
-    () => setIndex((prev) => (prev + 1 < testimonials.length ? prev + 1 : 0)),
-    [],
-  );
-  const prev = useCallback(
-    () =>
-      setIndex((prev) => (prev - 1 >= 0 ? prev - 1 : testimonials.length - 1)),
-    [],
-  );
-
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const cardWidth = isMobile ? window.innerWidth * 0.85 : 400;
-  const gap = 30;
-
-  const onDragEnd = (e, { offset }) => {
-    if (offset.x < -50) next();
-    else if (offset.x > 50) prev();
-  };
-
-  return (
-    <section id="testimonials" className="section testimonials-section">
-      <div className="container">
-        <div className="section__header" style={{ textAlign: "center" }}>
-          <span className="section__label">SUCCESS STORIES</span>
-          <h2>Loved by operators who hate inefficiency</h2>
-          <p>
-            Founders, CTOs, and operators who replaced manual work with systems
-            that run themselves.
-          </p>
-        </div>
-
-        <div className="testimonials-carousel">
-          <div className="carousel-track-wrapper">
-            <motion.div
-              className="carousel-track"
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              onDragEnd={onDragEnd}
-              animate={{
-                x: `calc(50% - ${index * cardWidth + index * gap + cardWidth / 2}px)`,
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            >
-              {testimonials.map((t, i) => {
-                const isActive = i === index;
-                return (
-                  <motion.div
-                    key={i}
-                    className={`t-card ${isActive ? "t-card--active" : ""}`}
-                    animate={{
-                      scale: isActive ? 1 : 0.9,
-                      opacity: isActive ? 1 : 0.6,
-                    }}
-                    transition={{ duration: 0.4 }}
-                    onClick={() => setIndex(i)}
-                    style={{ width: cardWidth }}
-                  >
-                    {isActive && (
-                      <div className="t-card__quote-icon">
-                        <svg
-                          width="24"
-                          height="24"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            fill="white"
-                            d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z"
-                          />
-                        </svg>
-                      </div>
-                    )}
-                    <div className="t-card__stars">
-                      {[...Array(5)].map((_, n) => (
-                        <span key={n} className="star">
-                          ★
-                        </span>
-                      ))}
-                    </div>
-                    <p className="t-card__content">
-                      "{t.content.split(t.highlight)[0]}
-                      {t.highlight && (
-                        <span className="highlight">{t.highlight}</span>
-                      )}
-                      {t.content.split(t.highlight)[1]}"
-                    </p>
-                    <div className="t-card__author">
-                      {/* CHANGED: removed thispersondoesnotexist.com photos
-                          Replaced with initials avatars — honest, professional,
-                          and won't trigger trust collapse from buyers who
-                          recognise the AI photo generator */}
-                      <div className="t-card__avatar t-card__avatar--initials">
-                        {t.initials}
-                      </div>
-                      <div>
-                        <div className="t-card__name-row">
-                          <strong>{t.name}</strong>
-                          {t.verified && (
-                            <span
-                              className="verified-badge"
-                              title="Verified Client"
-                            >
-                              <svg
-                                width="16"
-                                height="16"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                              >
-                                <path
-                                  fillRule="evenodd"
-                                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                  clipRule="evenodd"
-                                />
-                              </svg>
-                            </span>
-                          )}
-                        </div>
-                        {/* CHANGED: now shows role AND full company name, both readable */}
-                        <div className="t-card__role">
-                          {t.role} · {t.company}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </div>
-
-          <div className="carousel-actions">
-            <button className="nav-btn" onClick={prev}>
-              ←
-            </button>
-            <div className="carousel-dots">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  className={`dot ${i === index ? "dot--active" : ""}`}
-                  onClick={() => setIndex(i)}
-                />
-              ))}
-            </div>
-            <button className="nav-btn" onClick={next}>
-              →
-            </button>
           </div>
         </div>
       </div>
@@ -1186,11 +673,6 @@ function Footer() {
 
 // ===== App root =====
 export default function App() {
-  const scrollToTestimonials = () =>
-    document
-      .querySelector("#testimonials")
-      ?.scrollIntoView({ behavior: "smooth" });
-
   const book = () => {
     window.location.href =
       "mailto:hello@falconise.com?subject=Automation Audit Request&body=Hi,%0D%0A%0D%0AI'd like to book a free automation audit.%0D%0A%0D%0ACompany:%0D%0ARole:%0D%0AWhat we're trying to automate:%0D%0A%0D%0AThanks";
@@ -1200,12 +682,10 @@ export default function App() {
     <div className="App">
       <Nav onBook={book} />
       <main>
-        <Hero onSeeProof={scrollToTestimonials} onBook={book} />
+        <Hero onBook={book} />
         <Problems />
         <Services />
         <Process />
-        <Results />
-        <Testimonials />
         <CTA />
       </main>
       <Footer />
